@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore the supplied Netflix catalog through an offline, interactive analytics dashboard.">
+  <title>Netflix Catalog Insights</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Netflix Catalog Insights home"><span class="brand-mark">N</span><span>CATALOG<br>INSIGHTS</span></a>
+      <div class="topbar-meta"><span class="live-dot"></span> OFFLINE DATA EXPLORER <span class="meta-divider"></span> 15.4K RECORDS</div>
+      <a class="powerbi-link" href="https://github.com/ganaabhishesh-ai/netflix-content-analytics/blob/main/reports/Netflix%20BI%20File.pbix">Power BI report <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">CONTENT CATALOG ANALYTICS</p>
+          <h1>Stories in the<br><em>catalog.</em></h1>
+          <p class="hero-copy">Explore the mix of movies and series, the India-tagged catalog, and the limits of the data behind each view.</p>
+        </div>
+        <div class="hero-note"><span class="note-line"></span><p>Source snapshot</p><strong>15,436 titles</strong><small>25 source fields · refreshed from the supplied CSV</small></div>
+      </section>
+
+      <section class="filters" aria-label="Dashboard filters">
+        <label class="filter-item">CONTENT TYPE
+          <select id="typeFilter"><option value="">All content</option><option value="Movie">Movies</option><option value="TV Show">TV shows</option></select>
+        </label>
+        <label class="filter-item">RELEASE YEAR
+          <select id="yearFilter"><option value="">All years</option></select>
+        </label>
+        <label class="search-filter">FIND A TITLE
+          <input id="searchFilter" type="search" placeholder="Search the catalog" autocomplete="off">
+        </label>
+        <label class="toggle-filter"><input id="indiaFilter" type="checkbox"><span class="toggle-ui" aria-hidden="true"></span><span>India-tagged only</span></label>
+        <button class="reset-button" id="resetFilters" type="button">Reset</button>
+      </section>
+
+      <section class="section-heading"><div><p class="eyebrow">THE SNAPSHOT</p><h2>Catalog at a glance</h2></div><p id="selectionLabel" class="selection-label">All records</p></section>
+      <section class="kpi-grid" aria-label="Catalog metrics">
+        <article class="kpi-card kpi-primary"><p>Titles in view</p><strong id="totalKpi">—</strong><small>Distinct catalog records</small></article>
+        <article class="kpi-card"><p>Movies</p><strong id="moviesKpi">—</strong><small>Share of current selection</small></article>
+        <article class="kpi-card"><p>TV shows</p><strong id="showsKpi">—</strong><small>TV labels normalized</small></article>
+        <article class="kpi-card"><p>India tagged</p><strong id="indiaKpi">—</strong><small>Dataset-provided flag</small></article>
+      </section>
+
+      <section class="visual-grid">
+        <article class="panel trend-panel">
+          <div class="panel-head"><div><p class="eyebrow">CATALOG TIMING</p><h2>Added to catalog</h2></div><span class="panel-unit">titles / year</span></div>
+          <div id="trendChart" class="trend-chart" role="img" aria-label="Titles added to the catalog by year"></div>
+          <p class="chart-footnote">Only records with a parseable date-added value are included. Missing dates are excluded.</p>
+        </article>
+        <article class="panel category-panel">
+          <div class="panel-head"><div><p class="eyebrow">CONTENT MIX</p><h2>Leading categories</h2></div><span class="panel-unit">titles</span></div>
+          <div id="categoryChart" class="category-chart" aria-label="Leading content categories"></div>
+          <p class="chart-footnote">Broad categories from the supplied dataset; “Mixed Genre” is retained as provided.</p>
+        </article>
+      </section>
+
+      <section class="panel table-panel">
+        <div class="panel-head"><div><p class="eyebrow">TITLE EXPLORER</p><h2>Latest releases in this selection</h2></div><span id="tableCount" class="panel-unit"></span></div>
+        <div class="table-wrap"><table><thead><tr><th scope="col">TITLE</th><th scope="col">RELEASE YEAR</th><th scope="col">TYPE</th><th scope="col">RATING</th><th scope="col">CATEGORY</th></tr></thead><tbody id="titleRows"></tbody></table></div>
+        <p id="emptyState" class="empty-state" hidden>No titles match these filters. Try resetting or broadening your search.</p>
+      </section>
+
+      <aside class="data-note"><span class="note-icon" aria-hidden="true">i</span><div><strong>Read the coverage before the chart.</strong><p>43% of rows have no added date, 48% have an unknown content origin, and seven source fields are entirely blank. Missing values are not treated as zero. “India tagged” follows the source flag.</p></div></aside>
+    </main>
+    <footer><span>NETFLIX CATALOG INSIGHTS</span><span>Portfolio analysis · local browser dashboard</span></footer>
+  </div>
+</body>
+</html>
